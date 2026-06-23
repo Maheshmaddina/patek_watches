@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Co-Lab Note | Premium Gamified 3D Student Notebook Creator</title>
-  <meta name="description" content="Design your dream study notebook in highly interactive 3D, customize premium covers, collect stickers in our shop, and write using study widgets (Pomodoro, Habit Checklist, Mood Log) to earn XP and credits!">
+  <title>Patek Philippe - Grandmaster Chime Ref. 6300G | Haute Horlogerie</title>
+  <meta name="description" content="Experience the pinnacle of high watchmaking with Patek Philippe's most complicated wristwatch: the Grandmaster Chime. An interactive exploration of mechanical artistry.">
   
-  <!-- Premium Fonts -->
+  <!-- Premium Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&family=Inter:wght@300;400;500;600;700&family=Space+Grotesk:wght@400;500;700&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Inter:wght@200;300;400;500;600&family=Syne:wght@400;600;700&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
   <link rel="stylesheet" href="style.css">
@@ -21,705 +21,519 @@
     <div class="preloader-content">
       <div class="preloader-logo-wrapper">
         <svg class="preloader-logo" viewBox="0 0 100 100" width="80" height="80">
-          <rect x="25" y="15" width="50" height="70" rx="6" fill="none" stroke="var(--neon-indigo)" stroke-width="2.5" />
-          <line x1="38" y1="35" x2="62" y2="35" stroke="var(--neon-pink)" stroke-width="2.5" stroke-linecap="round" />
-          <line x1="38" y1="50" x2="62" y2="50" stroke="var(--neon-teal)" stroke-width="2.5" stroke-linecap="round" />
-          <line x1="38" y1="65" x2="54" y2="65" stroke="var(--accent-gold)" stroke-width="2.5" stroke-linecap="round" />
-          <circle cx="25" cy="30" r="3" fill="var(--neon-pink)" />
-          <circle cx="25" cy="50" r="3" fill="var(--neon-teal)" />
-          <circle cx="25" cy="70" r="3" fill="var(--accent-gold)" />
+          <!-- Stylized Calatrava Cross (Patek Philippe Emblem) -->
+          <path d="M 50 10 C 50 25, 40 30, 40 35 C 40 42, 48 45, 50 45 C 52 45, 60 42, 60 35 C 60 30, 50 25, 50 10 Z" fill="none" stroke="var(--color-gold)" stroke-width="1.5"/>
+          <path d="M 50 90 C 50 75, 40 70, 40 65 C 40 58, 48 55, 50 55 C 52 55, 60 58, 60 65 C 60 70, 50 75, 50 90 Z" fill="none" stroke="var(--color-gold)" stroke-width="1.5"/>
+          <path d="M 10 50 C 25 50, 30 40, 35 40 C 42 40, 45 48, 45 50 C 45 52, 42 60, 35 60 C 30 60, 25 50, 10 50 Z" fill="none" stroke="var(--color-gold)" stroke-width="1.5"/>
+          <path d="M 90 50 C 75 50, 70 40, 65 40 C 58 40, 55 48, 55 50 C 55 52, 58 60, 65 60 C 70 60, 75 50, 90 50 Z" fill="none" stroke="var(--color-gold)" stroke-width="1.5"/>
+          <circle cx="50" cy="50" r="3" fill="var(--color-gold)"/>
         </svg>
       </div>
       <div class="preloader-text-reveal">
-        <p class="preloader-quote" id="preloaderQuote">"Organizing your thoughts, scrawled in dimensions."</p>
+        <p class="preloader-quote" id="preloaderQuote">"Time is not merely measured. It is sculpted."</p>
         <div class="preloader-bar-container">
           <div class="preloader-bar" id="preloaderBar"></div>
         </div>
-        <span class="preloader-brand">CO-LAB NOTE STUDIO</span>
+        <span class="preloader-brand">PATEK PHILIPPE</span>
       </div>
     </div>
   </div>
 
-  <!-- Custom Cursor & Particle Canvas -->
+  <!-- Global Custom Cursor -->
   <div class="custom-cursor" id="customCursor"></div>
   <div class="custom-cursor-follower" id="customCursorFollower"></div>
-  <canvas class="particles-background" id="particlesCanvas"></canvas>
 
-  <!-- Global Sound Indicator / Controls -->
-  <div class="audio-control-float">
-    <button class="btn-audio-toggle" id="soundToggleBtn" aria-label="Toggle Synthesizer Sound Effects">
-      <svg class="audio-icon playing" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-        <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-        <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07" class="sound-wave-lines"></path>
-      </svg>
-      <span class="btn-audio-text">Audio Synth: ON</span>
-    </button>
-  </div>
-
-  <!-- Premium Header & Gamified Dashboard -->
-  <header class="studio-header">
+  <!-- Header Navigation -->
+  <header class="luxury-header" id="mainHeader">
     <div class="header-blur"></div>
     <div class="header-container">
-      <div class="header-left">
-        <div class="logo-box">
-          <span class="logo-text">CO-LAB <span class="accent-text">NOTE</span></span>
-          <span class="logo-badge">3D STUDIO</span>
-        </div>
-      </div>
-
-      <!-- Live Gamification Hub -->
-      <div class="header-center">
-        <div class="gamified-hub">
-          <!-- Level Badge -->
-          <div class="level-badge-container">
-            <span class="level-lbl">LEVEL</span>
-            <div class="level-num" id="userLevel">1</div>
-          </div>
-          <!-- XP Bar -->
-          <div class="xp-bar-container">
-            <div class="xp-stats">
-              <span class="xp-title">XP Progress</span>
-              <span class="xp-values"><span id="currentXp">0</span> / <span id="maxXp">100</span> XP</span>
-            </div>
-            <div class="xp-track">
-              <div class="xp-fill" id="xpFillBar" style="width: 0%;"></div>
-            </div>
-          </div>
-          <!-- Credit Coins -->
-          <div class="coins-container" id="coinsDisplayContainer">
-            <div class="coin-coin">
-              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor">
-                <circle cx="12" cy="12" r="10" fill="var(--accent-gold)"/>
-                <circle cx="12" cy="12" r="8" fill="none" stroke="rgba(0,0,0,0.15)" stroke-width="1.5"/>
-                <text x="12" y="16" font-family="'Space Grotesk', sans-serif" font-weight="bold" font-size="12" fill="#3b2b00" text-anchor="middle">¢</text>
-              </svg>
-            </div>
-            <div class="coin-values">
-              <span class="coin-label">CREDITS</span>
-              <span class="coin-number" id="userCredits">150</span>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div class="header-right">
-        <!-- Live Active Quest Widget -->
-        <div class="daily-quest-header-pill" id="questHeaderPill">
-          <div class="quest-indicator-dot animate-pulse"></div>
-          <div class="quest-pill-content">
-            <span class="qp-label">DAILY QUEST</span>
-            <span class="qp-desc" id="headerQuestDesc">Slap 2 stickers on your notebook!</span>
-          </div>
-          <span class="qp-reward">+50 ¢</span>
-        </div>
+      <a href="#" class="header-logo" id="headerLogo">
+        <span>PATEK PHILIPPE</span>
+        <span class="logo-subtitle">GENEVE</span>
+      </a>
+      <nav class="header-nav" id="headerNav" aria-label="Main Navigation">
+        <a href="#hero" class="nav-link active" id="navHero">Home</a>
+        <a href="#curator" class="nav-link" id="navCurator">Curator</a>
+        <a href="#reversible" class="nav-link" id="navReversible">The Dual Dials</a>
+        <a href="#complications" class="nav-link" id="navComplications">Complications</a>
+        <a href="#chime" class="nav-link" id="navChime">Minute Repeater</a>
+        <a href="#craftsmanship" class="nav-link" id="navCraftsmanship">Craftsmanship</a>
+      </nav>
+      <div class="header-actions">
+        <a href="#chime" class="btn-header-cta" id="headerCta">
+          <span>Hear the Chime</span>
+          <svg class="cta-audio-icon" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+          </svg>
+        </a>
       </div>
     </div>
   </header>
 
-  <!-- Interactive Studio Main Grid -->
-  <main class="studio-main" id="studioMain">
-    
-    <!-- Left Column: Configurator Panels -->
-    <section class="studio-control-panel glass-panel" aria-label="Notebook Customization Options">
-      
-      <!-- Panel Tabs -->
-      <nav class="configurator-tabs" role="tablist">
-        <button class="config-tab active" data-panel="cover" role="tab" aria-selected="true" id="tabBtnCover">
-          <span class="tab-icon">🎨</span>
-          Cover
-        </button>
-        <button class="config-tab" data-panel="spine" role="tab" aria-selected="false" id="tabBtnSpine">
-          <span class="tab-icon">⛓️</span>
-          Spine
-        </button>
-        <button class="config-tab" data-panel="stickers" role="tab" aria-selected="false" id="tabBtnStickers">
-          <span class="tab-icon">🦄</span>
-          Stickers
-        </button>
-        <button class="config-tab" data-panel="shop" role="tab" aria-selected="false" id="tabBtnShop">
-          <span class="tab-icon">🏪</span>
-          Shop
-        </button>
-      </nav>
-
-      <!-- Tab Content Area -->
-      <div class="configurator-contents">
-        
-        <!-- Tab 1: Cover Design -->
-        <div class="tab-pane active" id="paneCover" role="tabpanel">
-          <div class="panel-section">
-            <h3 class="pane-subtitle">Choose Cover Texture</h3>
-            <div class="texture-selector-grid">
-              <button class="texture-card active" data-texture="carbon-holo" id="texCarbonHolo">
-                <div class="tex-preview carbon-holo-preview"></div>
-                <div class="tex-info">
-                  <span class="tex-name">Cyber Holographic</span>
-                  <span class="tex-badge">Unlocked</span>
-                </div>
-              </button>
-              
-              <button class="texture-card" data-texture="retro-kraft" id="texKraft">
-                <div class="tex-preview kraft-preview"></div>
-                <div class="tex-info">
-                  <span class="tex-name">Eco-Kraft Paper</span>
-                  <span class="tex-badge">Unlocked</span>
-                </div>
-              </button>
-              
-              <button class="texture-card" data-texture="royal-velvet" id="texVelvet">
-                <div class="tex-preview velvet-preview"></div>
-                <div class="tex-info">
-                  <span class="tex-name">Imperial Velvet</span>
-                  <span class="tex-badge">Unlocked</span>
-                </div>
-              </button>
-
-              <button class="texture-card locked" data-texture="cosmic-glass" id="texGlass" data-cost="80">
-                <div class="tex-preview glass-preview">
-                  <div class="lock-overlay">🔒</div>
-                </div>
-                <div class="tex-info">
-                  <span class="tex-name">Nebula Aurora Glass</span>
-                  <span class="tex-price">80 ¢</span>
-                </div>
-              </button>
-            </div>
-          </div>
-
-          <div class="panel-section">
-            <h3 class="pane-subtitle">Cover Base Color</h3>
-            <div class="color-swatch-list">
-              <button class="swatch active" style="--swatch-color: #6366f1;" data-color="#6366f1" aria-label="Indigo Color"></button>
-              <button class="swatch" style="--swatch-color: #ec4899;" data-color="#ec4899" aria-label="Neon Pink Color"></button>
-              <button class="swatch" style="--swatch-color: #14b8a6;" data-color="#14b8a6" aria-label="Teal Color"></button>
-              <button class="swatch" style="--swatch-color: #f59e0b;" data-color="#f59e0b" aria-label="Marigold Color"></button>
-              <button class="swatch" style="--swatch-color: #22c55e;" data-color="#22c55e" aria-label="Emerald Color"></button>
-              <button class="swatch" style="--swatch-color: #a855f7;" data-color="#a855f7" aria-label="Amethyst Color"></button>
-              <button class="swatch" style="--swatch-color: #f43f5e;" data-color="#f43f5e" aria-label="Ruby Color"></button>
-              <button class="swatch" style="--swatch-color: #1e293b;" data-color="#1e293b" aria-label="Dark Slate Color"></button>
-            </div>
-          </div>
-
-          <div class="panel-section">
-            <h3 class="pane-subtitle">Embossed Cover Title</h3>
-            <div class="input-glow-group">
-              <input type="text" id="coverTitleInput" class="glass-input" placeholder="Type notebook title..." maxlength="16" value="CREATIVE NOTES">
-              <div class="input-details-row">
-                <!-- Title Color -->
-                <div class="title-details-col">
-                  <label for="titleFoilColor" class="detail-label">FOIL TYPE</label>
-                  <select id="titleFoilColor" class="glass-select">
-                    <option value="gold">🏅 Bright Gold</option>
-                    <option value="silver">🥈 Metallic Chrome</option>
-                    <option value="rose">🥉 Rose Gold</option>
-                    <option value="neon">⚡ Laser Cyan</option>
-                  </select>
-                </div>
-                <!-- Title Font -->
-                <div class="title-details-col">
-                  <label for="titleFont" class="detail-label">FONT STYLE</label>
-                  <select id="titleFont" class="glass-select">
-                    <option value="'Space Grotesk'">Space Grotesk</option>
-                    <option value="'Syne'">Syne Bold</option>
-                    <option value="serif">Classic Serif</option>
-                    <option value="monospace">Retro Terminal</option>
-                  </select>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 2: Spine Binding -->
-        <div class="tab-pane" id="paneSpine" role="tabpanel">
-          <div class="panel-section">
-            <h3 class="pane-subtitle">Select Binding Style</h3>
-            <div class="spine-selection-grid">
-              <button class="spine-card active" data-spine="classic-spiral" id="spineSpiral">
-                <div class="spine-preview-box">
-                  <span class="spine-char">⛓️</span>
-                </div>
-                <span class="spine-name">Twin-Wire Metal Spiral</span>
-              </button>
-              
-              <button class="spine-card" data-spine="hardcover-stitch" id="spineStitch">
-                <div class="spine-preview-box">
-                  <span class="spine-char">📕</span>
-                </div>
-                <span class="spine-name">Thread-Sewn Hardcover</span>
-              </button>
-              
-              <button class="spine-card" data-spine="leather-strap" id="spineStrap">
-                <div class="spine-preview-box">
-                  <span class="spine-char">🔖</span>
-                </div>
-                <span class="spine-name">Vintage Leather Wrap</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="panel-section">
-            <h3 class="pane-subtitle">Binding Metal & Color</h3>
-            <div class="binding-accent-row" id="bindingColorRow">
-              <button class="binding-accent active" style="background: linear-gradient(135deg, #FFE082, #FFB300);" data-accent="gold" aria-label="Brushed Gold"></button>
-              <button class="binding-accent" style="background: linear-gradient(135deg, #E0E0E0, #9E9E9E);" data-accent="silver" aria-label="Polished Chrome"></button>
-              <button class="binding-accent" style="background: linear-gradient(135deg, #ffc0cb, #e57373);" data-accent="rose" aria-label="Rose Quartz"></button>
-              <button class="binding-accent" style="background: linear-gradient(135deg, #4ade80, #047857);" data-accent="green" aria-label="Envy Teal"></button>
-              <button class="binding-accent" style="background: linear-gradient(135deg, #f43f5e, #be123c);" data-accent="red" aria-label="Ruby Anodized"></button>
-            </div>
-          </div>
-
-          <div class="panel-section">
-            <div class="card-tip glass-card">
-              <div class="tip-header">💡 Pro Tip!</div>
-              <p class="tip-body">Selecting the Hardcover Stitch adds an elastic bookmark band that physically reacts to gravity as you rotate the notebook.</p>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 3: Stickers Locker -->
-        <div class="tab-pane" id="paneStickers" role="tabpanel">
-          <div class="sticker-instructions">
-            <span>✨ Tap a sticker below to slap it onto the notebook cover! Drag and pinch/scroll to scale & rotate.</span>
-          </div>
-
-          <div class="panel-section">
-            <h3 class="pane-subtitle">My Unlocked Stickers</h3>
-            <div class="stickers-inventory-grid" id="unlockedStickersGrid">
-              <!-- Dynamically Filled or Procedurally Populated -->
-              <button class="sticker-item-btn" data-sticker="kawaii-cat" id="stCat" aria-label="Slap Cute Neko Sticker">
-                <div class="st-img">🐱</div>
-                <span class="st-name">Cute Neko</span>
-              </button>
-              <button class="sticker-item-btn" data-sticker="cosmic-planet" id="stPlanet" aria-label="Slap Cosmic Saturn Sticker">
-                <div class="st-img">🪐</div>
-                <span class="st-name">Ring Saturn</span>
-              </button>
-              <button class="sticker-item-btn" data-sticker="hot-coffee" id="stCoffee" aria-label="Slap Coffee Cup Sticker">
-                <div class="st-img">☕</div>
-                <span class="st-name">Study Brew</span>
-              </button>
-              <button class="sticker-item-btn" data-sticker="coding-badge" id="stCode" aria-label="Slap HTML/JS Tag Sticker">
-                <div class="st-img">💻</div>
-                <span class="st-name">Dev Badge</span>
-              </button>
-              <button class="sticker-item-btn" data-sticker="creative-spark" id="stSpark" aria-label="Slap Fire Spark Sticker">
-                <div class="st-img">🔥</div>
-                <span class="st-name">Spark</span>
-              </button>
-              <button class="sticker-item-btn" data-sticker="science-molecule" id="stMolecule" aria-label="Slap Atom Chemistry Sticker">
-                <div class="st-img">⚛️</div>
-                <span class="st-name">Atom</span>
-              </button>
-            </div>
-          </div>
-
-          <div class="panel-section">
-            <div class="card-tip-accent glass-card">
-              <div class="tip-body">💡 Get more stickers and covers in the **Shop**! Earn coins by writing notes and finishing checklists.</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- Tab 4: Shop & Incentives -->
-        <div class="tab-pane" id="paneShop" role="tabpanel">
-          <div class="shop-balance-alert glass-card">
-            <div class="s-bal-col">
-              <span class="sb-lbl">CURRENT COIN VAULT</span>
-              <span class="sb-val"><span id="shopCreditsDisplay">150</span> ¢</span>
-            </div>
-            <div class="s-bal-icon">🪙</div>
-          </div>
-
-          <div class="panel-section">
-            <h3 class="pane-subtitle">Premium Sticker Packs</h3>
-            <div class="shop-items-list" id="shopStickersList">
-              
-              <!-- Shop Item 1 -->
-              <div class="shop-card" data-shop-item="sticker-dino" data-cost="40">
-                <div class="sc-icon">🦖</div>
-                <div class="sc-desc">
-                  <span class="sc-name">Study Dino Badge</span>
-                  <span class="sc-effect">Unlocked Cute Green Dino</span>
-                </div>
-                <button class="btn-shop-buy" data-item="sticker-dino" id="buyDino">
-                  <span>40 ¢</span>
-                </button>
-              </div>
-
-              <!-- Shop Item 2 -->
-              <div class="shop-card" data-shop-item="sticker-pizza" data-cost="30">
-                <div class="sc-icon">🍕</div>
-                <div class="sc-desc">
-                  <span class="sc-name">Late-Night Fuel</span>
-                  <span class="sc-effect">Dripping Pizza Sticker</span>
-                </div>
-                <button class="btn-shop-buy" data-item="sticker-pizza" id="buyPizza">
-                  <span>30 ¢</span>
-                </button>
-              </div>
-
-              <!-- Shop Item 3 -->
-              <div class="shop-card" data-shop-item="sticker-rocket" data-cost="60">
-                <div class="sc-icon">🚀</div>
-                <div class="sc-desc">
-                  <span class="sc-name">Quantum Launch</span>
-                  <span class="sc-effect">Animated Neon Rocket</span>
-                </div>
-                <button class="btn-shop-buy" data-item="sticker-rocket" id="buyRocket">
-                  <span>60 ¢</span>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="panel-section">
-            <h3 class="pane-subtitle">Exclusive Holographic Dyes</h3>
-            <div class="shop-items-list">
-              <!-- Dye Item -->
-              <div class="shop-card" data-shop-item="texture-glass" data-cost="80" id="shopCardGlass">
-                <div class="sc-icon">🔮</div>
-                <div class="sc-desc">
-                  <span class="sc-name">Nebula Aurora Glass</span>
-                  <span class="sc-effect">Deep space glassmorphic reflections</span>
-                </div>
-                <button class="btn-shop-buy" data-item="texture-glass" id="buyGlassCover">
-                  <span>80 ¢</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    <!-- Center Column: 3D Notebook Viewport Platform -->
-    <section class="studio-viewport-column" aria-label="3D Notebook Interactive Viewport">
-      
-      <!-- Interactive Quest Board -->
-      <div class="quest-overlay-board glass-card" id="questBoard">
-        <div class="qb-header">
-          <div class="qb-title-row">
-            <span class="qb-title">🎯 CREATIVE DAILY QUESTS</span>
-            <span class="qb-badge">Active</span>
-          </div>
-          <p class="qb-subtitle">Earn Credits & XP by designing and utilizing your study notes!</p>
-        </div>
-        <div class="qb-quests">
-          <!-- Quest 1 -->
-          <div class="quest-row" id="questItemStickers">
-            <div class="q-checkbox" id="qCheckStickers"></div>
-            <div class="q-info">
-              <span class="q-name">Slap Stickers on Cover</span>
-              <span class="q-progress" id="questProgressStickers">0 / 2 stickers placed</span>
-            </div>
-            <span class="q-reward">+50 ¢</span>
-          </div>
-          <!-- Quest 2 -->
-          <div class="quest-row" id="questItemNotes">
-            <div class="q-checkbox" id="qCheckNotes"></div>
-            <div class="q-info">
-              <span class="q-name">Write in your Journal Desk</span>
-              <span class="q-progress" id="questProgressNotes">Not yet written</span>
-            </div>
-            <span class="q-reward">+70 ¢</span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Main Visual Viewport Container -->
-      <div class="viewport-box" id="viewportBox">
-        
-        <!-- Live Light Sheen Indicator -->
-        <div class="viewport-sheen-light" id="viewportLight"></div>
-        <div class="rotation-helper-label">🖱️ Drag to orbit in 3D space</div>
-
-        <!-- CSS 3D Scene -->
-        <div class="scene-3d" id="scene3d">
-          
-          <!-- Outer 3D Notebook Rig -->
-          <div class="notebook-container-3d closed" id="notebook3d">
-            
-            <!-- Spine Spiral Binder Elements (Invisible when leather cover, active when spiral) -->
-            <div class="spiral-binding-rig" id="spiralRig">
-              <!-- Rings dynamically generated in JS -->
-            </div>
-
-            <!-- BACK COVER PANEL -->
-            <div class="notebook-cover cover-back" id="coverBack">
-              <div class="cover-inner-sheet"></div>
-            </div>
-
-            <!-- PAPER BOOK SHEETS STACK (Simulating thickness) -->
-            <div class="paper-stack" id="paperStack">
-              <!-- Generated stack layers -->
-              <div class="page-layer" style="--layer-offset: 1px;"></div>
-              <div class="page-layer" style="--layer-offset: 2px;"></div>
-              <div class="page-layer" style="--layer-offset: 3px;"></div>
-              <div class="page-layer" style="--layer-offset: 4px;"></div>
-            </div>
-
-            <!-- INTERACTIVE OPEN PAGES DESK (Morphs and flips in 3D) -->
-            <div class="notebook-pages-rig" id="pagesRig">
-              
-              <!-- LEFT PAGE SPREAD -->
-              <div class="page-side page-left" id="pageLeft">
-                <div class="page-content-wrapper dot-grid" id="leftPageSheet">
-                  
-                  <!-- Page Mode Switcher -->
-                  <div class="notebook-mode-bar">
-                    <button class="btn-mode-toggle active" data-mode="desk" id="btnToggleDeskL">✍️ NOTE DESK</button>
-                    <button class="btn-mode-toggle" data-mode="arcade" id="btnToggleArcadeL">🎮 STUDY ARCADE</button>
-                  </div>
-
-                  <!-- Mode A: Student Notepad Editor -->
-                  <div class="journal-editor-zone" id="zoneNoteDeskLeft">
-                    <div class="editor-header">
-                      <input type="text" id="journalTitle" class="journal-title-input" placeholder="Untitled Study Session..." value="Biology 101 - Cell Structures">
-                      <span class="save-status" id="saveStatus">Saved</span>
-                    </div>
-                    
-                    <div class="notepad-body">
-                      <!-- Page selection tabs (grid, line, blank) -->
-                      <div class="page-style-bar">
-                        <button class="btn-page-style active" data-style="dot-grid" id="styleDot">Dots</button>
-                        <button class="btn-page-style" data-style="ruled" id="styleRule">Lines</button>
-                        <button class="btn-page-style" data-style="grid" id="styleGrid">Grid</button>
-                        <button class="btn-page-style" data-style="blank" id="styleBlank">Blank</button>
-                      </div>
-
-                      <textarea id="journalTextarea" class="journal-textarea" placeholder="Start scrawling your study notes here... 
-- Organelles perform specific functions within the cell.
-- The Nucleus contains DNA and coordinates cellular activities.
-- Mitochondria generate ATP energy.
-
-Earn rewards by keeping daily logs!"></textarea>
-                    </div>
-                  </div>
-
-                  <!-- Mode B: Focus Flight Canvas Game -->
-                  <div class="arcade-flight-zone" id="zoneArcadeLeft" style="display: none;">
-                    <div class="arcade-game-header">
-                      <span class="agh-title">✈️ FOCUS FLIGHT</span>
-                      <div class="agh-score-row">
-                        <span class="agh-lbl">SCORE: <strong id="gameScoreVal">0</strong></span>
-                        <span class="agh-lbl">BEST: <strong id="gameBestVal">0</strong></span>
-                      </div>
-                    </div>
-
-                    <!-- Flight Canvas -->
-                    <div class="flight-canvas-container">
-                      <canvas id="flightCanvas" width="280" height="230"></canvas>
-                      
-                      <!-- Overlay start/gameover states -->
-                      <div class="flight-overlay" id="flightOverlay">
-                        <div class="fo-title" id="foTitle">READY PLAYER 1</div>
-                        <div class="fo-subtitle" id="foSubtitle">Dodging doodle pencils & ink blots!</div>
-                        <button class="btn-pomo" id="btnStartFlight">FLY PLANE</button>
-                      </div>
-                    </div>
-
-                    <div class="flight-instruction-bar">
-                      🖱️ Click screen / Tap space to swoop upward! Dodge obstacles.
-                    </div>
-                  </div>
-
-                </div>
-                <div class="page-side-back"></div>
-              </div>
-
-              <!-- RIGHT PAGE SPREAD -->
-              <div class="page-side page-right" id="pageRight">
-                <div class="page-content-wrapper dot-grid" id="rightPageSheet">
-                  
-                  <!-- Page Mode Switcher -->
-                  <div class="notebook-mode-bar">
-                    <button class="btn-mode-toggle active" data-mode="desk" id="btnToggleDeskR">✍️ NOTE DESK</button>
-                    <button class="btn-mode-toggle" data-mode="arcade" id="btnToggleArcadeR">🎮 STUDY ARCADE</button>
-                  </div>
-
-                  <!-- Mode A: Student Study Widgets Desk -->
-                  <div class="study-widgets-zone" id="zoneNoteDeskRight">
-                    
-                    <!-- WIDGET 1: Pomodoro Study Focus Timer -->
-                    <div class="widget-card pomo-card">
-                      <div class="wc-header">
-                        <span class="wc-emoji">⏱️</span>
-                        <span class="wc-title">STUDY FOCUS TIMER</span>
-                        <span class="wc-reward-badge" id="pomoRewardText">+25 ¢</span>
-                      </div>
-                      <div class="pomo-display">
-                        <div class="pomo-time" id="pomoTime">25:00</div>
-                        <div class="pomo-controls">
-                          <button class="btn-pomo" id="btnPomoStart">START</button>
-                          <button class="btn-pomo secondary" id="btnPomoReset">RESET</button>
-                        </div>
-                      </div>
-                      <div class="pomo-modes">
-                        <button class="pomo-mode-btn active" data-time="1500" id="pmWork">Focus</button>
-                        <button class="pomo-mode-btn" data-time="300" id="pmBreak">Break</button>
-                      </div>
-                    </div>
-
-                    <!-- WIDGET 2: Daily Study Checklist (Task incentive) -->
-                    <div class="widget-card checklist-card">
-                      <div class="wc-header">
-                        <span class="wc-emoji">✅</span>
-                        <span class="wc-title">INCENTIVE CHECKLIST</span>
-                      </div>
-                      <div class="todo-list-scroll">
-                        <ul class="todo-list" id="todoList">
-                          <li class="todo-item done">
-                            <input type="checkbox" class="todo-chk" checked id="todoItem1">
-                            <span class="todo-txt">Design cover page</span>
-                            <span class="todo-reward">+10 ¢</span>
-                          </li>
-                          <li class="todo-item">
-                            <input type="checkbox" class="todo-chk" id="todoItem2">
-                            <span class="todo-txt">Focus study 25 mins</span>
-                            <span class="todo-reward">+30 ¢</span>
-                          </li>
-                          <li class="todo-item">
-                            <input type="checkbox" class="todo-chk" id="todoItem3">
-                            <span class="todo-txt">Log mood state</span>
-                            <span class="todo-reward">+10 ¢</span>
-                          </li>
-                        </ul>
-                        <div class="todo-add-row">
-                          <input type="text" id="newTodoInput" class="todo-input" placeholder="Add study goal..." maxlength="20">
-                          <button class="btn-todo-add" id="btnTodoAdd">+</button>
-                        </div>
-                      </div>
-                    </div>
-
-                    <!-- WIDGET 3: Emoji Mood Tracker -->
-                    <div class="widget-card mood-card">
-                      <div class="wc-header">
-                        <span class="wc-emoji">🌟</span>
-                        <span class="wc-title">STUDENT MOOD LOGGER</span>
-                      </div>
-                      <div class="mood-emojis">
-                        <button class="btn-mood" data-mood="inspired" aria-label="Inspired">🧠<span class="mood-tip">Inspired</span></button>
-                        <button class="btn-mood" data-mood="focused" aria-label="Focused">🎯<span class="mood-tip">Focused</span></button>
-                        <button class="btn-mood" data-mood="tired" aria-label="Tired">🥱<span class="mood-tip">Tired</span></button>
-                        <button class="btn-mood" data-mood="zen" aria-label="Zen">🧘<span class="mood-tip">Zen</span></button>
-                      </div>
-                      <div class="mood-status-text" id="moodStatusText">How is your brain feeling? Log to get credits.</div>
-                    </div>
-
-                  </div>
-
-                  <!-- Mode B: Study Arcade Anagrams & Quizzes -->
-                  <div class="arcade-games-zone" id="zoneArcadeRight" style="display: none;">
-                    
-                    <!-- GAME 1: Vocab Scramble Card -->
-                    <div class="widget-card vocab-scramble-card">
-                      <div class="wc-header">
-                        <span class="wc-emoji">🔠</span>
-                        <span class="wc-title">STUDY VOCAB SCRAMBLE</span>
-                        <span class="wc-reward-badge">+20 ¢</span>
-                      </div>
-                      <div class="scramble-play-box">
-                        <div class="scramble-word" id="scrambledWordText">LHTORGMIA</div>
-                        <p class="scramble-tip">Clue: Step-by-step logic rules</p>
-                        <div class="scramble-input-row">
-                          <input type="text" id="scrambleGuessInput" class="todo-input" placeholder="Guess word..." maxlength="18">
-                          <button class="btn-pomo" id="btnSubmitScramble">CHECK</button>
-                        </div>
-                        <div class="scramble-feedback" id="scrambleFeedbackText">Unscramble to get rewards!</div>
-                      </div>
-                    </div>
-
-                    <!-- GAME 2: Brain Trivia Quiz card -->
-                    <div class="widget-card trivia-quiz-card">
-                      <div class="wc-header">
-                        <span class="wc-emoji">🧠</span>
-                        <span class="wc-title">BRAIN TRIVIA QUIZ</span>
-                        <span class="wc-reward-badge">+10 ¢</span>
-                      </div>
-                      <div class="trivia-play-box">
-                        <div class="trivia-question" id="triviaQuestionText">What cell organelle is known as the powerhouse of the cell?</div>
-                        
-                        <div class="trivia-options-grid" id="triviaOptionsGrid">
-                          <button class="btn-trivia-opt" data-idx="0">Nucleus</button>
-                          <button class="btn-trivia-opt" data-idx="1">Mitochondria</button>
-                          <button class="btn-trivia-opt" data-idx="2">Ribosome</button>
-                          <button class="btn-trivia-opt" data-idx="3">Chloroplast</button>
-                        </div>
-
-                        <div class="trivia-actions-row">
-                          <span class="trivia-score">Streak: <strong id="triviaStreakVal">0</strong></span>
-                          <button class="btn-pomo secondary" id="btnNextTrivia" style="display: none;">NEXT CARD</button>
-                        </div>
-                      </div>
-                    </div>
-
-                  </div>
-
-                </div>
-              </div>
-            </div>
-
-            <!-- FRONT COVER PANEL (Contains canvas, 3D text, placed stickers) -->
-            <div class="notebook-cover cover-front" id="coverFront">
-              <div class="cover-sheen"></div>
-              
-              <!-- Embossed text element -->
-              <div class="cover-embossed-text font-space" id="coverEmbossedTitle">
-                CREATIVE NOTES
-              </div>
-              
-              <!-- Spine strap elastic bookmark wrapper (Invisible unless hardcover) -->
-              <div class="elastic-strap" id="elasticStrap"></div>
-
-              <!-- Draggable Sticker drop bounds -->
-              <div class="placed-stickers-container" id="placedStickersContainer">
-                <!-- Stickers are dynamically injected here as draggable elements -->
-              </div>
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Action Buttons Studio Console -->
-      <div class="studio-actions-console">
-        <button class="btn-console-cta" id="btnOpenNotebook">
-          <span class="cta-pulse"></span>
-          <span class="cta-label" id="openBtnLabel">📖 OPEN JOURNAL DESK</span>
-        </button>
-        <button class="btn-console-outline" id="btnResetView">
-          <span>🔄 RESET ORBIT</span>
-        </button>
-        <button class="btn-console-outline" id="btnClaimRewards">
-          <span>🏆 CLAIM INCENTIVES</span>
-        </button>
-      </div>
-
-    </section>
-
-  </main>
-
-  <!-- Level Up Celebration Pop Overlay -->
-  <div class="levelup-overlay" id="levelUpOverlay">
-    <div class="levelup-card glass-card">
-      <div class="lu-sparkles">✨🌟🎉🌟✨</div>
-      <h2 class="lu-title">LEVEL UP!</h2>
-      <div class="lu-num-row">
-        <span class="lu-old" id="luLevelOld">1</span>
-        <span class="lu-arrow">➡️</span>
-        <span class="lu-new" id="luLevelNew">2</span>
-      </div>
-      <p class="lu-desc">You unlocked the **Sticker Shop Expansion** and received **+100 Coins**!</p>
-      <button class="btn-console-cta" id="btnLevelUpClose">
-        <span>ROCK ON! 🤘</span>
-      </button>
+  <!-- Hero Section -->
+  <section class="hero-section" id="hero">
+    <div class="hero-bg" id="heroBg">
+      <div class="hero-radial-glow"></div>
+      <div class="hero-dust-field" id="heroDust"></div>
     </div>
-  </div>
+    
+    <div class="hero-container">
+      <div class="hero-subheading-reveal">
+        <span class="gold-caps-label">GRAND COMPLICATION SHOWCASE</span>
+      </div>
+      
+      <div class="hero-title-wrapper">
+        <h1 class="hero-title">
+          <span class="title-line scroll-reveal-up" style="--delay: 0.1s;">GRANDMASTER</span>
+          <span class="title-line title-serif scroll-reveal-up" style="--delay: 0.3s;">CHIME</span>
+        </h1>
+      </div>
+      
+      <div class="hero-watch-reveal" id="heroWatchReveal">
+        <div class="hero-watch-shadow"></div>
+        <img src="assets/watch_front.png" alt="Patek Philippe Grandmaster Chime Front" class="hero-watch-img" id="heroWatchImg">
+      </div>
 
-  <!-- Audio Synthesis Script -->
+      <div class="hero-footer-details">
+        <div class="hero-stat-block scroll-reveal-up" style="--delay: 0.5s;">
+          <span class="stat-num">20</span>
+          <span class="stat-label">Complications</span>
+        </div>
+        <div class="hero-stat-block scroll-reveal-up" style="--delay: 0.6s;">
+          <span class="stat-num">1,366</span>
+          <span class="stat-label">Caliber Parts</span>
+        </div>
+        <div class="hero-stat-block scroll-reveal-up" style="--delay: 0.7s;">
+          <span class="stat-num">100,000+</span>
+          <span class="stat-label">Hours of Creation</span>
+        </div>
+      </div>
+
+      <a href="#curator" class="hero-scroll-indicator" id="heroScrollBtn" aria-label="Scroll Down">
+        <span class="indicator-text">Discover Ref. 6300G</span>
+        <div class="indicator-mouse">
+          <div class="indicator-wheel"></div>
+        </div>
+      </a>
+    </div>
+  </section>
+
+  <!-- Watch Curator & Customizer Section -->
+  <section class="curator-section" id="curator">
+    <div class="curator-radial-glow"></div>
+    <div class="container">
+      <div class="section-header text-center">
+        <span class="gold-caps-label">THE COLLECTOR'S SALON</span>
+        <h2 class="section-title">The Patek Philippe Curator. <br><span class="title-serif">Tailor Your Timepiece.</span></h2>
+        <p class="section-paragraph mx-auto">
+          Explore three of Geneva's most renowned references. Customize the dial tones, background environments, and page theme elements to align with your personal aesthetic.
+        </p>
+      </div>
+
+      <div class="grid-container align-center curator-layout">
+        <!-- Left Side: Interactive Watch Selector & Customizer Swatches -->
+        <div class="curator-control-side">
+          <span class="curator-step-label">SELECT A REFERENCE MODEL</span>
+          <div class="watch-selection-tabs">
+            <button class="watch-tab active" data-watch="chime" id="tabChime">
+              <span class="tab-ref">REF. 6300G</span>
+              <span class="tab-name">Grandmaster Chime</span>
+            </button>
+            <button class="watch-tab" data-watch="nautilus" id="tabNautilus">
+              <span class="tab-ref">REF. 5711/1A</span>
+              <span class="tab-name">Nautilus Steel Blue</span>
+            </button>
+            <button class="watch-tab" data-watch="calatrava" id="tabCalatrava">
+              <span class="tab-ref">REF. 5212A</span>
+              <span class="tab-name">Calatrava Weekly Calendar</span>
+            </button>
+          </div>
+
+          <div class="customizer-options-box">
+            <span class="curator-step-label">CUSTOMIZE VISUAL PALETTE</span>
+            <div class="palette-selectors">
+              <!-- Swatch 1: Obsidian Gold (Default theme) -->
+              <button class="swatch-btn active" data-theme="obsidian" id="swatchObsidian" aria-label="Obsidian Gold theme">
+                <span class="swatch-color" style="background: linear-gradient(135deg, #0B0B0C 50%, #D4AF37 50%);"></span>
+                <span class="swatch-label">Obsidian Gold</span>
+              </button>
+              <!-- Swatch 2: Platinum Steel -->
+              <button class="swatch-btn" data-theme="platinum" id="swatchPlatinum" aria-label="Platinum Steel theme">
+                <span class="swatch-color" style="background: linear-gradient(135deg, #181c20 50%, #8BB0C3 50%);"></span>
+                <span class="swatch-label">Platinum Steel</span>
+              </button>
+              <!-- Swatch 3: Geneva Rose Sand -->
+              <button class="swatch-btn" data-theme="rose" id="swatchRose" aria-label="Geneva Rose Sand theme">
+                <span class="swatch-color" style="background: linear-gradient(135deg, #241c1a 50%, #C5A059 50%);"></span>
+                <span class="swatch-label">Rose Sand</span>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Right Side: Majestic Interactive Showcase Window -->
+        <div class="curator-showcase-side">
+          <div class="showcase-frame" id="showcaseFrame">
+            <div class="showcase-lighting-effect" id="showcaseLight"></div>
+            <!-- Dynamic Images -->
+            <img src="assets/watch_front.png" alt="Patek Philippe Grandmaster Chime" class="showcase-watch-img active" id="showcaseImgChime">
+            <img src="assets/watch_nautilus.png" alt="Patek Philippe Nautilus" class="showcase-watch-img" id="showcaseImgNautilus">
+            <img src="assets/watch_calatrava.png" alt="Patek Philippe Calatrava" class="showcase-watch-img" id="showcaseImgCalatrava">
+            
+            <div class="showcase-watch-shadow"></div>
+          </div>
+
+          <!-- Dynamic Statistics overlay -->
+          <div class="showcase-details-card" id="showcaseDetailsCard">
+            <div class="card-details-header">
+              <span class="gold-accent-text" id="curatorRefLabel">REF. 6300G</span>
+              <h3 id="curatorNameLabel">Grandmaster Chime</h3>
+            </div>
+            <div class="curator-stats-row">
+              <div class="curator-stat">
+                <span class="c-val" id="statComplications">20</span>
+                <span class="c-lbl">Complications</span>
+              </div>
+              <div class="curator-stat border-l">
+                <span class="c-val" id="statParts">1,366</span>
+                <span class="c-lbl">Movement Parts</span>
+              </div>
+              <div class="curator-stat border-l">
+                <span class="c-val" id="statCasing">18k White Gold</span>
+                <span class="c-lbl">Casing Metal</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reversible Masterpiece Section (3D watch flip) -->
+  <section class="reversible-section" id="reversible">
+    <div class="section-decorations">
+      <div class="decor-circle"></div>
+      <div class="decor-line"></div>
+    </div>
+    
+    <div class="container grid-container">
+      <div class="reversible-text-side">
+        <span class="gold-caps-label">THE REVERSIBLE MASTERPIECE</span>
+        <h2 class="section-title">Two Dials. <br><span class="title-serif">Infinite Complexity.</span></h2>
+        <p class="section-paragraph">
+          The Grandmaster Chime is Patek Philippe's first double-faced wristwatch that can be worn with either dial facing upwards. To enable this aesthetic flexibility, a patented reversing mechanism was developed—allowing the entire case to rotate smoothly on its longitudinal axis in less than three seconds.
+        </p>
+        
+        <div class="dial-features-list">
+          <div class="dial-feature-item active" id="featFront">
+            <span class="feature-bullet">01</span>
+            <div class="feature-text">
+              <h3>The Time Face</h3>
+              <p>An elegant deep-navy guilloché dial showcasing local time, secondary timezone, alarm time settings, and movement power reserve indicators.</p>
+            </div>
+          </div>
+          <div class="dial-feature-item" id="featBack">
+            <span class="feature-bullet">02</span>
+            <div class="feature-text">
+              <h3>The Calendar Face</h3>
+              <p>A pearlescent white dial completely dedicated to the perpetual calendar mechanism. Displays date, day of week, month, leap year cycle, and a 4-digit digital year display.</p>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn-gold-outline" id="flipTriggerBtn">
+          <span class="btn-text">Reverse Watch Case</span>
+          <span class="btn-icon">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5">
+              <path d="M4 4v5h.582m15.356 2A8.001 8.001 0 1021 16h-.5M20 20v-5h-.581"/>
+            </svg>
+          </span>
+        </button>
+      </div>
+
+      <div class="reversible-visual-side">
+        <!-- 3D watch flip container -->
+        <div class="perspective-box" id="perspectiveBox">
+          <div class="watch-3d-card" id="watch3dCard">
+            <!-- Front Card Dial -->
+            <div class="watch-face-side face-front">
+              <div class="card-lighting-sheen"></div>
+              <img src="assets/watch_front.png" alt="Grandmaster Chime - Time Face" class="watch-3d-img">
+              <div class="dial-label-overlay">TIME & CHIME DIAL</div>
+            </div>
+            <!-- Back Card Dial -->
+            <div class="watch-face-side face-back">
+              <div class="card-lighting-sheen"></div>
+              <img src="assets/watch_back.png" alt="Grandmaster Chime - Calendar Face" class="watch-3d-img">
+              <div class="dial-label-overlay">PERPETUAL CALENDAR DIAL</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Complications Explorer Section -->
+  <section class="complications-section" id="complications">
+    <div class="section-header text-center">
+      <span class="gold-caps-label">HOROLOGICAL SYMPHONY</span>
+      <h2 class="section-title">20 Complications. <br><span class="title-serif">Zero Compromises.</span></h2>
+      <p class="section-paragraph mx-auto">
+        Explore the intricate mechanisms packed within the hand-engraved white-gold case. Hover over the dial's hotspots to unlock the secrets of Patek Philippe's masterpiece.
+      </p>
+    </div>
+
+    <div class="complications-interactive-container">
+      <div class="comp-selector-container">
+        <!-- Interactive hotspots overlay onto the watch image -->
+        <div class="hotspot-watch-wrapper" id="hotspotWatchWrapper">
+          <img src="assets/watch_front.png" alt="Patek Philippe Complications Explorer" class="comp-watch-base-img" id="compWatchBaseImg">
+          
+          <!-- Hotspots -->
+          <button class="hotspot-dot active" style="top: 23%; left: 50%;" data-index="0" aria-label="Explore Alarm mechanism" id="hotspotAlarm">
+            <span class="pulse-ring"></span>
+          </button>
+          <button class="hotspot-dot" style="top: 50%; left: 24%;" data-index="1" aria-label="Explore Grande Sonnerie" id="hotspotSonnerie">
+            <span class="pulse-ring"></span>
+          </button>
+          <button class="hotspot-dot" style="top: 67%; left: 50%;" data-index="2" aria-label="Explore Moon Phase" id="hotspotMoonPhase">
+            <span class="pulse-ring"></span>
+          </button>
+          <button class="hotspot-dot" style="top: 50%; left: 76%;" data-index="3" aria-label="Explore Second Timezone" id="hotspotTimezone">
+            <span class="pulse-ring"></span>
+          </button>
+        </div>
+      </div>
+
+      <div class="comp-details-column">
+        <div class="complications-slides-container">
+          <!-- Slide 0: Alarm -->
+          <div class="comp-slide active" data-index="0" id="compSlide0">
+            <div class="comp-slide-header">
+              <span class="gold-accent-text">COMPLICATION 01</span>
+              <h3>Alarm with Time Striking</h3>
+            </div>
+            <p class="comp-slide-desc">
+              Patek Philippe engineered an incredibly sophisticated alarm system that actually strikes the preset alarm time using the exact chimes of the minute repeater. This is the first time a mechanical alarm has struck the complete chimes of the current time.
+            </p>
+            <div class="comp-stat-badge">
+              <span class="badge-title">Chime Type</span>
+              <span class="badge-value">Cathedral Gongs</span>
+            </div>
+          </div>
+          <!-- Slide 1: Grande Sonnerie -->
+          <div class="comp-slide" data-index="1" id="compSlide1">
+            <div class="comp-slide-header">
+              <span class="gold-accent-text">COMPLICATION 02</span>
+              <h3>Grande & Petite Sonnerie</h3>
+            </div>
+            <p class="comp-slide-desc">
+              The pinnacle of striking watchmaking. The Grande Sonnerie automatically strikes the hours and quarters at every quarter hour. The Petite Sonnerie strikes the hour at the hour and only quarters at the quarters.
+            </p>
+            <div class="comp-stat-badge">
+              <span class="badge-title">Striking Energy</span>
+              <span class="badge-value">Double Barrels</span>
+            </div>
+          </div>
+          <!-- Slide 2: Moon Phase -->
+          <div class="comp-slide" data-index="2" id="compSlide2">
+            <div class="comp-slide-header">
+              <span class="gold-accent-text">COMPLICATION 03</span>
+              <h3>Perpetual Moon Phase</h3>
+            </div>
+            <p class="comp-slide-desc">
+              Located at the 6 o'clock position on the time face, this astronomical complication tracks the lunar cycle with breathtaking precision. It requires adjustment only once every 122 years and 46 days.
+            </p>
+            <div class="comp-stat-badge">
+              <span class="badge-title">Precision Rate</span>
+              <span class="badge-value">99.998% Astronomical Accuracy</span>
+            </div>
+          </div>
+          <!-- Slide 3: GMT / Second Timezone -->
+          <div class="comp-slide" data-index="3" id="compSlide3">
+            <div class="comp-slide-header">
+              <span class="gold-accent-text">COMPLICATION 04</span>
+              <h3>Dual Timezone (GMT)</h3>
+            </div>
+            <p class="comp-slide-desc">
+              A second hour hand running in co-axial alignment displays home time alongside local time. Accompanied by local/home day and night indicators at the 8 o'clock and 4 o'clock positions respectively, to maintain absolute global timekeeping.
+            </p>
+            <div class="comp-stat-badge">
+              <span class="badge-title">Indication</span>
+              <span class="badge-value">Co-axial 24H Hand & Day/Night</span>
+            </div>
+          </div>
+        </div>
+        
+        <div class="comp-slider-nav">
+          <button class="btn-slider-arrow" id="compPrev" aria-label="Previous Complication">←</button>
+          <div class="slider-dots" id="sliderDots">
+            <span class="slider-dot active" data-index="0"></span>
+            <span class="slider-dot" data-index="1"></span>
+            <span class="slider-dot" data-index="2"></span>
+            <span class="slider-dot" data-index="3"></span>
+          </div>
+          <button class="btn-slider-arrow" id="compNext" aria-label="Next Complication">→</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chime Repeater Section (Web Audio API synth + SVG waves) -->
+  <section class="chime-section" id="chime">
+    <div class="chime-glow-background"></div>
+    <div class="container text-center chime-content-box">
+      <span class="gold-caps-label">SOUND ARTISTRY</span>
+      <h2 class="section-title text-gold">The Acoustic Soul. <br><span class="title-serif text-white">Chiming the Hour.</span></h2>
+      <p class="section-paragraph mx-auto chime-paragraph">
+        Watchmaking is an auditory discipline. Experience the legendary three-gong Cathedral sound of the Patek Philippe Minute Repeater. Activating the chime synthetically triggers an FM synthesis model running inside your browser—generating authentic, crystalline harmonics.
+      </p>
+
+      <!-- Interactive Sound Dashboard -->
+      <div class="chime-dashboard">
+        <div class="chime-wave-visualizer-container">
+          <svg class="chime-wave-svg" id="chimeWaveSvg" viewBox="0 0 800 150">
+            <!-- Simulated Waveforms -->
+            <path id="wavePath1" class="wave-line wave-back" d="M 0 75 Q 200 75, 400 75 T 800 75" stroke="var(--color-gold-muted)" stroke-width="1" fill="none"/>
+            <path id="wavePath2" class="wave-line wave-mid" d="M 0 75 Q 200 75, 400 75 T 800 75" stroke="var(--color-gold)" stroke-width="2" fill="none"/>
+            <path id="wavePath3" class="wave-line wave-front" d="M 0 75 Q 200 75, 400 75 T 800 75" stroke="#FFFFFF" stroke-width="3" fill="none"/>
+          </svg>
+        </div>
+
+        <div class="repeater-control-panel">
+          <div class="time-adjuster-wrapper">
+            <label for="timeSelector" class="gold-caps-label">Choose Time to Strike</label>
+            <div class="time-scroller">
+              <input type="range" id="timeSelector" class="time-range-input" min="1" max="12" value="3">
+              <div class="time-display" id="timeDisplay">03:00</div>
+            </div>
+          </div>
+
+          <div class="chime-trigger-button-wrapper">
+            <button class="chime-trigger-btn" id="chimeBtn" aria-label="Strike Minute Repeater">
+              <div class="chime-inner-glow"></div>
+              <div class="chime-pulsing-rings">
+                <span></span>
+                <span></span>
+              </div>
+              <svg viewBox="0 0 24 24" width="32" height="32" class="bell-icon" fill="currentColor">
+                <path d="M12 2C10.34 2 9 3.34 9 5v.2c-2.43.91-4 3.25-4 5.8V16l-2 2v1h18v-1l-2-2v-5c0-2.55-1.57-4.89-4-5.8V5c0-1.66-1.34-3-3-3zm0 20c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2z"/>
+              </svg>
+            </button>
+            <span class="btn-instruction" id="chimeStatusText">Tap to chime cathedral gongs</span>
+          </div>
+
+          <div class="accoustics-stats-bar">
+            <div class="acoustic-stat">
+              <span class="stat-name">Active Gongs</span>
+              <span class="stat-val text-gold">3 Cathedral</span>
+            </div>
+            <div class="acoustic-stat border-l">
+              <span class="stat-name">Chime Speed</span>
+              <span class="stat-val text-gold">Variable</span>
+            </div>
+            <div class="acoustic-stat border-l">
+              <span class="stat-name">Tonal Frequency</span>
+              <span class="stat-val text-gold">432 Hz Warmth</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Craftsmanship Gallery & Timeline -->
+  <section class="craftsmanship-section" id="craftsmanship">
+    <div class="container">
+      <div class="grid-container align-center">
+        <div class="crafts-text-side">
+          <span class="gold-caps-label">BEYOND COMPILATIONS</span>
+          <h2 class="section-title">The Art of the Hand. <br><span class="title-serif">Crafted in Geneva.</span></h2>
+          <p class="section-paragraph">
+            The creation of the Grandmaster Chime is a long testament to patience and craftsmanship. Its casing alone requires 230 hours of intricate carving and hand-engraving by master craftsmen. Each watch represents the culmination of Patek Philippe's traditional hand-finishing techniques.
+          </p>
+
+          <!-- Intricate Stats Grid -->
+          <div class="crafts-stats-grid">
+            <div class="crafts-stat-card scroll-reveal-up" style="--delay: 0.1s;">
+              <span class="c-stat-label">CASE ENGRAVING</span>
+              <span class="c-stat-val">230 Hrs</span>
+              <p class="c-stat-desc">Pure hand carving of laurel leaf relief borders into solid white gold.</p>
+            </div>
+            <div class="crafts-stat-card scroll-reveal-up" style="--delay: 0.2s;">
+              <span class="c-stat-label">INDIVIDUAL PARTS</span>
+              <span class="c-stat-val">1,366</span>
+              <p class="c-stat-desc">Every gear tooth is hand-beveled, polished, and microscopically calibrated.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="crafts-visual-side">
+          <div class="parallax-image-container" id="parallaxImages">
+            <div class="main-image-wrapper scroll-reveal-fade">
+              <img src="assets/craftsmanship.png" alt="Watchmaking hand assembly" class="parallax-img-main" id="craftImgMain">
+            </div>
+            <div class="secondary-image-wrapper scroll-reveal-fade" style="--delay: 0.2s;">
+              <img src="assets/watch_movement.png" alt="Intricate micro gears" class="parallax-img-sub" id="craftImgSub">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Premium Cinematic Footer -->
+  <footer class="luxury-footer">
+    <div class="footer-bg-glow"></div>
+    <div class="container footer-container">
+      <div class="footer-upper">
+        <div class="footer-brand-box">
+          <span class="footer-brand-logo">PATEK PHILIPPE</span>
+          <span class="footer-brand-sub">GENEVE</span>
+          <p class="footer-brand-tagline">"You never actually own a Patek Philippe. <br>You merely look after it for the next generation."</p>
+        </div>
+
+        <div class="footer-links-grid">
+          <div class="links-column">
+            <h4>COLLECTIONS</h4>
+            <a href="#curator" id="footLinkGrandComp">Grand Complications</a>
+            <a href="#curator" id="footLinkComp">Complications</a>
+            <a href="#curator" id="footLinkNautilus">Nautilus</a>
+            <a href="#curator" id="footLinkCalatrava">Calatrava</a>
+          </div>
+          <div class="links-column">
+            <h4>THE BRAND</h4>
+            <a href="#">History & Heritage</a>
+            <a href="#">Savior-Faire</a>
+            <a href="#">The Museum</a>
+            <a href="#">Authorized Retailers</a>
+          </div>
+          <div class="links-column">
+            <h4>EXPLORE</h4>
+            <a href="#reversible" id="footLinkDoubleFace">Double-Faced Dial</a>
+            <a href="#complications" id="footLinkComplications">20 Complications</a>
+            <a href="#chime" id="footLinkRepeater">Cathedral Repeater</a>
+            <a href="#craftsmanship" id="footLinkCraftsmanship">Geneva Craftsmanship</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-lower">
+        <div class="footer-copyright">
+          <span>&copy; 2026 Patek Philippe S.A. All rights reserved.</span>
+          <span>Crafted in honor of horological excellence. Digital Art Piece.</span>
+        </div>
+        <div class="footer-legal-links">
+          <a href="#" id="privacyPolicy">Privacy & Legal</a>
+          <a href="#" id="termsOfUse">Terms of Use</a>
+          <a href="#" id="sitemap">Sitemap</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Web Audio Synthesizer Script -->
   <script src="app.js"></script>
 </body>
 </html>
